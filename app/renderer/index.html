@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; media-src blob:">
+  <title>C64 Ultimate Toolbox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="connect"></main>
+  <main id="device" hidden>
+    <header id="toolbar"></header>
+    <div id="body">
+      <aside id="files" class="pane local-keys"></aside>
+      <div class="split v" data-for="files"></div>
+      <section id="center">
+        <div id="stage">
+          <canvas id="screen"></canvas>
+          <div id="notice" hidden></div>
+          <div id="strip" hidden></div>
+        </div>
+        <div id="status"></div>
+        <div class="split h" data-for="dock"></div>
+        <div id="dock" class="local-keys"></div>
+      </section>
+      <div class="split v" data-for="inspector"></div>
+      <aside id="inspector" class="pane local-keys"></aside>
+    </div>
+  </main>
+  <div id="toasts" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

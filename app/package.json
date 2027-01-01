@@ -1,0 +1,60 @@
+{
+  "name": "c64-ultimate-toolbox-win",
+  "productName": "C64 Ultimate Toolbox",
+  "version": "2.1.0",
+  "description": "Windows port of C64 Ultimate Toolbox",
+  "license": "MPL-2.0",
+  "author": "CrV3n1 (Windows version), based on C64 Ultimate Toolbox for macOS by amiantos",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.mjs",
+    "mock": "node test/mock-device.mjs",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "win.c64ultimatetoolbox",
+    "files": [
+      "main/**",
+      "renderer/**",
+      "LICENSE",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "../dist"
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "C64-Ultimate-Toolbox-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "C64-Ultimate-Toolbox-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  }
+}
